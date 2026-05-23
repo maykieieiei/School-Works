@@ -1,117 +1,132 @@
 #include <iostream>
+#include <new> // Required for std::nothrow
 using namespace std;
 
 struct Node {
-	int data;
-	struct Node* next;
+    int data;
+    Node* next;
 };
-	
-	class LinkedList {
-		private:
-			Node* head;
-		public:
-			LinkedList() {
-		head = NULL;
-}
 
-	void insertAtBeginning(int val) {
-//TODO
+class LinkedList {
+private:
+    Node* head;
 
-	}
-// Inserts an element at a specific position
-	void insertAfter(int val,int pos) {
-		Node* temp = head;
-	for (int i = 1; i < pos; i++) {
-	if (temp == NULL) {
-	return;
-}
+public:
+    LinkedList() : head(NULL) {}
 
-	temp = temp->next;
-}
+    void insertAtBeginning(int val) {
+        Node* newNode = new Node();
+        newNode->data = val;
+        newNode->next = head;
+        head = newNode;
+    }
 
-	Node* newNode = new Node;
-	newNode->data = val;
-		if(temp == NULL) { // If position is at the end of the list
-		newNode->next = NULL;
-		
-	Node* last = head;
-		while (last->next != NULL) {
-	last = last->next;
-}
+    // Inserts an element after a specific position (1-indexed)
+    void insertAfter(int val, int pos) {
+        if (pos < 1) return;
+        if (pos == 1) { insertAtBeginning(val); return; }
 
-	last->next = newNode;
-}
+        Node* temp = head;
+        for (int i = 1; i < pos - 1 && temp != NULL; i++) {
+            temp = temp->next;
+        }
 
-	else {
-		newNode->next = temp->next;
-		temp->next = newNode;
-	}
-}
+        if (temp == NULL) return;
 
-// Inserts an element at the end of the list
-	void insert(int val) {
-		Node* newNode = new Node;
-		newNode->data = val;
-		newNode->next = NULL;
-		
-	if (head == NULL) {
-		head = newNode;
-}
+        Node* newNode = new Node();
+        newNode->data = val;
+        newNode->next = temp->next;
+        temp->next = newNode;
+    }
 
-	else {
-		Node* temp = head;
-		
-	while (temp->next != NULL) {
-		temp = temp->next;
-}
-	temp->next = newNode;
-	}
-}
+    // Inserts an element at the end of the list
+    void insert(int val) {
+        Node* newNode = new Node();
+        newNode->data = val;
+        newNode->next = NULL;
 
-// Removes the element at a specified location from a non-empty list
-	void removeAt(int pos) {
-		Node* temp1 = head;
-		
-	if (pos == 1) {
-		head = temp1->next;
-	delete temp1;
-	return;
-}
+        if (head == NULL) {
+            head = newNode;
+        } else {
+            Node* temp = head;
+            while (temp->next != NULL) {
+                temp = temp->next;
+            }
+            temp->next = newNode;
+        }
+    }
 
-	for (int i = 1; i < pos - 1; i++) {
-		temp1 = temp1->next;
-}
+    // Removes the element at a specified location (1-indexed)
+    void removeAt(int pos) {
+        if (head == NULL || pos < 1) return;
 
-	Node* temp2 = temp1->next;
-	temp1->next = temp2->next;
-	delete temp2;
-}
-// Searches for an element in the list
-	bool search(int val) {
-//TODO
-}
-// Returns the number of elements in the list
-	int getSize() {
-//TODO
-}
-// Returns true if the list is empty, otherwise returns false
-	bool isEmpty() {
-		return head == NULL;
-}
-// Returns true if the list is full, otherwise returns false
-	bool isFull() {
-//TODO
-}
-// Displays the elements in the list
-	void printList() {
-//TODO
+        Node* temp = head;
+        if (pos == 1) {
+            head = head->next;
+            delete temp;
+            return;
+        }
+
+        for (int i = 1; i < pos - 1 && temp != NULL; i++) {
+            temp = temp->next;
+        }
+
+        if (temp == NULL || temp->next == NULL) return;
+
+        Node* toDelete = temp->next;
+        temp->next = temp->next->next;
+        delete toDelete;
+    }
+
+    // Searches for an element in the list
+    bool search(int val) {
+        Node* temp = head;
+        while (temp != NULL) {
+            if (temp->data == val) return true;
+            temp = temp->next;
+        }
+        return false;
+    }
+
+    // Returns the number of elements in the list
+    int getSize() {
+        int count = 0;
+        Node* temp = head;
+        while (temp != NULL) {
+            count++;
+            temp = temp->next;
+        }
+        return count;
+    }
+
+    // Returns true if the list is empty
+    bool isEmpty() { return head == NULL; }
+
+    // Returns true if the list is full (out of memory)
+    bool isFull() {
+        Node* temp = new (nothrow) Node();
+        if (temp == NULL) return true; 
+        delete temp;
+        return false;
+    }
+
+    // Displays the elements in the list
+    void printList() {
+        Node* temp = head;
+        while (temp != NULL) {
+            cout << temp->data << " -> ";
+            temp = temp->next;
+        }
+        cout << "NULL" << endl;
+    }
 };
-	int main() {
-		LinkedList list;
-	int choice, position, data;
-	
-	do {
-		cout << "\nList Operations:\n";
+
+int main() {
+    LinkedList list;
+    int choice, position, data;
+
+    do {
+        cout << "\nList Operations:\n";
 		cout << "1. Insert at beginning\n";
 		cout << "2. Insert at end\n";
 		cout << "3. Insert at position\n";
@@ -125,8 +140,8 @@ struct Node {
 		cout << "Enter your choice: ";
 		cin >> choice;
 
-	switch (choice) {
-		case 1:
+        switch (choice) {
+           case 1:
 			cout << "Enter data to be inserted at beginning: ";
 			cin >> data;
 			list.insertAtBeginning(data);
@@ -191,8 +206,8 @@ struct Node {
 	default:
 			cout << "Invalid choice, please try again\n";
 	break;
-}
-} while (choice != 0);
-return 0;
+        }
+    } while (choice != 0);
 
+    return 0;
 }
