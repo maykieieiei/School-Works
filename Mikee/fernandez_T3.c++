@@ -211,7 +211,4 @@ int main() {
 
     return 0;
 } 
-//coment 
 
-//alkwdapda
-///dawd ada
