@@ -32,3 +32,58 @@ color: #660000;
 text-align: left;
 margin-left: 90px;
  }
+
+ img { 
+margin-left: auto;
+margin-right: auto;
+display: block;
+height: 250px;
+width: auto;
+} 
+
+th { 
+color: #660000;
+text-align: center;
+border: solid, 1px, #660000;
+ }
+ 
+td { 
+color: #660000;
+text-align: center;
+margin-left: 90px;
+padding: 7px;
+padding-left:15px;
+padding-right:15px;
+border: solid, 1px, #660000;
+ }
+ 
+ table {  
+margin-left: 200px;
+margin-right: auto;	
+}
+
+form { 
+margin-left: 200px; }
+
+label { 
+color: #660000;
+padding: 7px;
+ }
+ 
+input { 
+border-radius: 5px;
+padding:10px; 
+border: 1px, #660000;
+}
+
+button { 
+border-radius: 5px;
+padding:10px; 
+border: 1px, #660000;
+color: #660000;
+}
+
+button:hover { 
+color: white;
+background-color:#660000; 
+}
