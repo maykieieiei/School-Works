@@ -1,0 +1,79 @@
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#A98B76;
+}
+
+.container{
+    text-align:center;
+    padding:40px;
+}
+
+h1{
+    color:#F3E4C9;
+}
+
+h2 { 
+    color: #A98B76;
+}
+
+p { 
+    color: #A98B76;
+}
+
+
+.profile{
+    display: block;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto;      
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid #F3E4C9;
+}
+
+body{
+    background: #A98B76;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.about{
+    background: #F3E4C9;
+    width: 80%;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px;
+    padding-left: 150px;
+    padding-right: 150px;
+    border-radius: 12px;
+    font-size: 22px;
+    line-height: 1.6;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.info{
+    background: #F3E4C9;
+    width: 300px;
+    margin: 40px auto;
+    padding: 30px;
+    padding-left: 150px;
+    padding-right: 150px;
+    border-radius: 12px;
+    line-height: 1.8;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.hobbies{
+    background: #F3E4C9;
+    width: 300px;
+    margin: 40px auto;
+    padding: 30px;
+    padding-left: 150px;
+    padding-right: 150px;
+    border-radius: 12px;
+    line-height: 1.8;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
